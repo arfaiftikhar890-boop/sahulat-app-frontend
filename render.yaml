@@ -1,0 +1,19 @@
+# Render blueprint: a persistent Node web service (needed for Socket.IO).
+services:
+  - type: web
+    name: sahulat-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: MONGODB_URI, sync: false }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CSRF_SECRET, generateValue: true }
+      - { key: CLIENT_URL, sync: false }          # e.g. https://sahulat.vercel.app
+      - { key: ADMIN_INVITE_CODE, sync: false }
+      - { key: CLOUDINARY_CLOUD_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }
